@@ -149,10 +149,13 @@
   var btnList = document.getElementById('view-list');
   var btnMonth = document.getElementById('view-month');
 
-  // subscribe link, shown only when configured in data/config.js
-  var sub = document.getElementById('subscribe');
-  var subUrl = safeUrl(window.MBC_CONFIG && window.MBC_CONFIG.subscribeUrl);
-  if (sub && subUrl) { sub.href = subUrl; sub.hidden = false; }
+  // "Add to ... Calendar" buttons, shown only when configured in data/config.js
+  var cfg = window.MBC_CONFIG || {};
+  [['subscribe-google', cfg.subscribeGoogle, /^https:\/\/calendar\.google\.com\//i],
+   ['subscribe-ical', cfg.subscribeIcal, /^webcal:\/\/calendar\.google\.com\//i]].forEach(function (s) {
+    var a = document.getElementById(s[0]);
+    if (a && typeof s[1] === 'string' && s[2].test(s[1])) { a.href = s[1]; a.hidden = false; }
+  });
 
   // List view
   function drawList() {

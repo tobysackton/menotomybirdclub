@@ -19,7 +19,7 @@ No WordPress, no database, nothing to log in to.
 |---|---|
 | A birding spot: photo, write-up, eBird link | `data/spots.js` (instructions at the top of the file). Photos go in `assets/img/`. |
 | Events | The club Google Calendar, once the sync is on. Until then, `data/events.js` by hand. |
-| The "Add this calendar to my phone" button | `data/config.js` |
+| The "Add to Google Calendar" and "Add to Apple Calendar" buttons | `data/config.js` |
 | Wording on a page, contacts | The page's `.html` file. The contacts block is repeated at the bottom of all three pages. |
 | Colors and type | `assets/site.css` (the colors are named at the top) |
 
