@@ -1,0 +1,35 @@
+# Copies the club's public Google Calendar into data/events.js so the site can draw it.
+# Does nothing until the repository variable CALENDAR_ICS_URL is set
+# (Settings > Secrets and variables > Actions > Variables).
+name: Sync calendar
+
+on:
+  schedule:
+    - cron: '23 * * * *'   # once an hour
+  workflow_dispatch:        # and by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-calendar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build data/events.js from the calendar feed
+        env:
+          CALENDAR_ICS_URL: ${{ vars.CALENDAR_ICS_URL }}
+        run: python3 scripts/ics_to_events.py
+      - name: Commit if the events changed
+        run: |
+          if ! git diff --quiet -- data/events.js; then
+            git config user.name "calendar-sync"
+            git config user.email "calendar-sync@users.noreply.github.com"
+            git add data/events.js
+            git commit -m "Update events from the club calendar"
+            git push
+          fi

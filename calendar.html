@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar | Menotomy Bird Club</title>
+<meta name="description" content="Upcoming Menotomy Bird Club trips and meetings, and events shared on the Arlington Birds list.">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page content</a>
+<header class="site-header">
+  <a class="logo" href="index.html"><img src="assets/img/logo.jpg" alt="Menotomy Bird Club"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="calendar.html" aria-current="page">Calendar</a>
+    <a href="spots.html">Local birding spots</a>
+    <a href="#contacts">Contacts</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap tight">
+  <h1>Trips and events</h1>
+
+  <div id="calendar" class="stack" style="gap: 28px">
+    <div class="controls">
+      <div class="key">
+        <span>Key:</span>
+        <span class="pill pill--trip">MBC trip</span>
+        <span class="pill pill--meeting">MBC meeting</span>
+        <span class="pill pill--shared">Shared event</span>
+      </div>
+      <div class="controls-right">
+        <div class="switch" role="group" aria-label="Calendar view">
+          <button type="button" id="view-list" aria-pressed="true">List</button>
+          <button type="button" id="view-month" aria-pressed="false">Month</button>
+        </div>
+        <a class="btn btn--mint" id="subscribe" href="#" hidden>Add this calendar to my phone</a>
+      </div>
+    </div>
+
+    <div id="list-view">
+      <p>The calendar needs JavaScript to display. Trips are also announced on the <a href="https://groups.google.com/g/arlingtonbirds">Arlington Birds email list</a>.</p>
+    </div>
+
+    <div id="month-view" hidden>
+      <div class="row-between" style="align-items: center">
+        <h2 id="month-title"></h2>
+        <div class="btn-row">
+          <button type="button" class="btn" id="prev-month">Previous month</button>
+          <button type="button" class="btn" id="next-month">Next month</button>
+        </div>
+      </div>
+      <div class="grid-scroll">
+        <div class="grid">
+          <div class="grid-head" aria-hidden="true">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="grid-body" id="grid-body"></div>
+        </div>
+      </div>
+      <p class="note">Choose an event in the grid to see its details below.</p>
+      <section class="panel" id="month-panel" aria-live="polite" hidden></section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="wrap">
+    <section>
+      <h2>Menotomy Bird Club Contacts</h2>
+      <p>For general questions contact:<br>
+        <a href="mailto:paulippolito295@gmail.com">Paul Ippolito</a><br>
+        <a href="mailto:diana.fru@gmail.com">Diana Fruguglietti</a></p>
+    </section>
+    <section>
+      <h2>Trips</h2>
+      <p>For information on specific trips please reach out to the trip leader. Her or his email is generally listed in the trip listing.</p>
+    </section>
+    <section>
+      <h2>Website</h2>
+      <p>For technical support or questions about the website contact:<br>
+        <a href="mailto:tsackton@gmail.com">Toby Sackton</a></p>
+    </section>
+  </div>
+</footer>
+
+<script src="data/config.js"></script>
+<script src="data/events.js"></script>
+<script src="assets/calendar.js"></script>
+</body>
+</html>
