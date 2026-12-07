@@ -135,7 +135,7 @@
       home.appendChild(el('p', null, EMPTY));
     } else {
       var ul = el('ul', 'event-list');
-      upcoming.slice(0, 4).forEach(function (e) { ul.appendChild(eventItem(e, false)); });
+      upcoming.slice(0, 4).forEach(function (e) { ul.appendChild(eventItem(e, true)); });
       home.appendChild(ul);
     }
   }
